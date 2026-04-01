@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Juice Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-layout { padding: 20px; max-width: 900px; margin: auto; }
+        
+        /* New Stats Bar */
+        .stats-bar { background: #4CAF50; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btn-danger { background: #f44336; color: white; border: none; padding: 12px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        
+        /* Inventory Grid */
+        .inventory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 15px; margin-bottom: 30px; }
+        .inv-card { background: white; padding: 15px; border-radius: 8px; text-align: center; border: 1px solid #ddd; }
+        .btn-toggle { padding: 8px; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: bold;}
+        .in-stock { background: #e8f5e9; border: 2px solid #4CAF50; }
+        .out-stock { background: #ffebee; border: 2px solid #f44336; opacity: 0.7; }
+        
+        /* Orders */
+        .order-card { background: white; padding: 15px; margin-bottom: 15px; border-radius: 8px; border-left: 6px solid #ff9800; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar" style="background-color: #333;">
+        <h1>Shop Owner Dashboard</h1>
+        <p>Live Orders & Inventory Management</p>
+    </header>
+
+    <main class="admin-layout">
+        
+        <div class="stats-bar">
+            <h2>Daily Sales: ₹<span id="total-sales">0</span></h2>
+            <button class="btn-danger" onclick="clearHistory()">🗑️ Clear Completed Orders</button>
+        </div>
+
+        <h2>📦 Manage Inventory</h2>
+        <div id="inventory-container" class="inventory-grid">
+            <p>Loading inventory...</p>
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 2px solid #ddd;">
+
+        <h2>🧾 Live Customer Orders</h2>
+        <br>
+        <div id="orders-container">
+            <p>Loading orders from database...</p>
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>

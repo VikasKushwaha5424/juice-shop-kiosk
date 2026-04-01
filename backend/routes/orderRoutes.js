@@ -44,4 +44,29 @@ router.get('/', async (req, res) => {
   }
 });
 
+// PUT request to mark an order as Completed
+router.put('/:id/complete', async (req, res) => {
+  try {
+    // Find the order by its database ID and change status to 'Completed'
+    const updatedOrder = await Order.findByIdAndUpdate(
+      req.params.id,
+      { status: 'Completed' },
+      { new: true } // Returns the updated document
+    );
+    res.json({ message: 'Order completed!', order: updatedOrder });
+  } catch (err) {
+    res.status(500).json({ message: 'Error updating order', error: err });
+  }
+});
+
+// DELETE request to clear all completed orders
+router.delete('/clear-completed', async (req, res) => {
+  try {
+    await Order.deleteMany({ status: 'Completed' });
+    res.json({ message: 'Completed orders cleared successfully!' });
+  } catch (err) {
+    res.status(500).json({ message: 'Error clearing orders', error: err });
+  }
+});
+
 module.exports = router;
